@@ -1,0 +1,19 @@
+# Environment secrets
+.env
+
+# Runtime state & logs
+state.json
+monitor.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# macOS / Editor
+.DS_Store
+.vscode/
+.idea/

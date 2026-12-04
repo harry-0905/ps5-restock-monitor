@@ -1,0 +1,51 @@
+name: PS5 Restock Monitor
+
+on:
+  schedule:
+    # 每 5 分鐘執行一次（GitHub Actions cron 最短支援 5 分鐘）
+    # 注意：若使用 Private Repo，每月免費額度為 2,000 分鐘，
+    # 建議改為 '*/30 * * * *'（每 30 分鐘）或改用 Public Repo（免費不限分鐘數）
+    - cron: "*/5 * * * *"
+  workflow_dispatch: # 允許在 GitHub 網頁上手動點擊立即測試
+
+concurrency:
+  group: ps5-restock-monitor
+  cancel-in-progress: false
+
+jobs:
+  check-stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore previous state.json
+        uses: actions/cache/restore@v4
+        with:
+          path: state.json
+          key: ps5-state-${{ github.run_id }}
+          restore-keys: |
+            ps5-state-
+
+      - name: Run stock check
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python main.py
+
+      - name: Save updated state.json
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state.json
+          key: ps5-state-${{ github.run_id }}

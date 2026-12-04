@@ -1,0 +1,47 @@
+{
+  "request_delay_seconds": 1.5,
+  "products": [
+    {
+      "name": "SONY PS5 Slim 輕型光碟版主機 (CFI-2118A01)",
+      "platform": "pchome",
+      "product_id": "DGBJG9-A900JDN7K",
+      "url": "https://24h.pchome.com.tw/prod/DGBJG9-A900JDN7K",
+      "max_price": 20180
+    },
+    {
+      "name": "PS5 Slim 光碟版 輕薄型主機",
+      "platform": "pchome",
+      "product_id": "DGBJG9-1900KFREG",
+      "url": "https://24h.pchome.com.tw/prod/DGBJG9-1900KFREG",
+      "max_price": 20180
+    },
+    {
+      "name": "PlayStation 5 Slim 薄型 光碟版主機 (CFI-2118A01)",
+      "platform": "acergaming",
+      "product_id": "ZL.A00TZ.1PO-1",
+      "url": "https://www.acergaming.com/product/detail/ZL.A00TZ.1PO-1",
+      "max_price": 20180
+    },
+    {
+      "name": "Sony PS5 (Slim) 光碟版主機 (CFI-2118A01)",
+      "platform": "sony",
+      "product_id": "CFI-2118A01",
+      "url": "https://store.sony.com.tw/product/CFI-2118A01",
+      "max_price": 20180
+    },
+    {
+      "name": "PlayStation 5 薄型化 台灣專用機 光碟版 (CFI-2118 系列)",
+      "platform": "bahamut",
+      "product_id": "40529",
+      "url": "https://buy.gamer.com.tw/atmItem.php?sn=40529",
+      "max_price": 20180
+    },
+    {
+      "name": "PlayStation 5 Slim 光碟版主機 PS5 CFI-2118A01",
+      "platform": "yahoo",
+      "product_id": "11829896",
+      "url": "https://tw.buy.yahoo.com/gdsale/gdsale.asp?gdid=11829896",
+      "max_price": 20180
+    }
+  ]
+}
