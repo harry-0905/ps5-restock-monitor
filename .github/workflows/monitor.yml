@@ -7,6 +7,12 @@ on:
     # 建議改為 '*/30 * * * *'（每 30 分鐘）或改用 Public Repo（免費不限分鐘數）
     - cron: "*/5 * * * *"
   workflow_dispatch: # 允許在 GitHub 網頁上手動點擊立即測試
+    inputs:
+      test_notify:
+        description: "發送測試用 Discord 推播通知（不改動 state.json）"
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: ps5-restock-monitor
@@ -31,6 +37,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Restore previous state.json
+        if: ${{ inputs.test_notify != true }}
         uses: actions/cache/restore@v4
         with:
           path: state.json
@@ -41,10 +48,15 @@ jobs:
       - name: Run stock check
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: python main.py
+        run: |
+          if [ "${{ inputs.test_notify }}" = "true" ]; then
+            python main.py --test-notify
+          else
+            python main.py
+          fi
 
       - name: Save updated state.json
-        if: always()
+        if: ${{ always() && inputs.test_notify != true }}
         uses: actions/cache/save@v4
         with:
           path: state.json
