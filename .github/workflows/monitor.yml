@@ -29,10 +29,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
@@ -42,7 +42,7 @@ jobs:
 
       - name: Restore previous state.json
         if: ${{ inputs.test_notify != true }}
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: state.json
           key: ps5-state-${{ github.run_id }}
@@ -63,7 +63,7 @@ jobs:
 
       - name: Save updated state.json
         if: ${{ always() && inputs.test_notify != true }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: state.json
           key: ps5-state-${{ github.run_id }}
