@@ -92,6 +92,12 @@ python main.py --test-notify
 python scheduler.py --interval-minutes 1 --second 1
 ```
 
+固定秒數迴圈模式（例如每 30 秒檢查一次、執行 275 秒後結束，供 GitHub Actions 使用）：
+
+```bash
+python -u scheduler.py --interval-seconds 30 --duration-seconds 275 --immediate --no-file-log
+```
+
 ## 狀態防洗版機制 (`state.json`)
 
 | 上次狀態 | 本次狀態 | 是否發送通知 |

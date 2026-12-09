@@ -2,14 +2,18 @@ name: PS5 Restock Monitor
 
 on:
   schedule:
-    # 每 5 分鐘執行一次（GitHub Actions cron 最短支援 5 分鐘）
-    # 注意：若使用 Private Repo，每月免費額度為 2,000 分鐘，
-    # 建議改為 '*/30 * * * *'（每 30 分鐘）或改用 Public Repo（免費不限分鐘數）
+    # GitHub Actions cron 最短每 5 分鐘喚醒一次；
+    # Job 內部會以每 30 秒一輪的方式持續執行約 4 分 45 秒（約 10 輪），銜接下一次排程
     - cron: "*/5 * * * *"
   workflow_dispatch: # 允許在 GitHub 網頁上手動點擊立即測試
     inputs:
       test_notify:
         description: "發送測試用 Discord 推播通知（不改動 state.json）"
+        required: false
+        default: false
+        type: boolean
+      single_run:
+        description: "僅執行單次檢查（勾選後不跑 5 分鐘迴圈）"
         required: false
         default: false
         type: boolean
@@ -21,7 +25,7 @@ concurrency:
 jobs:
   check-stock:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
 
     steps:
       - name: Checkout repository
@@ -50,9 +54,11 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           if [ "${{ inputs.test_notify }}" = "true" ]; then
-            python main.py --test-notify
+            python -u main.py --test-notify
+          elif [ "${{ inputs.single_run }}" = "true" ]; then
+            python -u main.py
           else
-            python main.py
+            python -u scheduler.py --interval-seconds 30 --duration-seconds 275 --immediate --no-file-log
           fi
 
       - name: Save updated state.json
