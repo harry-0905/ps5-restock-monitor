@@ -13,7 +13,8 @@ ps5-restock-monitor/
 │   ├── acergaming.py   # 宏碁遊戲官方線上商店庫存檢查
 │   ├── sony.py         # Sony Store 台灣官網庫存檢查
 │   ├── bahamut.py      # 巴哈姆特電玩商城庫存檢查
-│   └── yahoo.py        # Yahoo 奇摩購物中心庫存檢查
+│   ├── yahoo.py        # Yahoo 奇摩購物中心庫存檢查
+│   └── myfone.py       # myfone 網路門市庫存檢查
 ├── config.json         # 監控商品清單與請求間隔設定
 ├── notifier.py         # Discord Webhook 通知模組（支援模擬模式）
 ├── main.py             # 主程式（單次檢查入口，適合排程執行）
@@ -33,6 +34,7 @@ ps5-restock-monitor/
 | `sony` | Sony Store 台灣官網 | 輕量級 HTTP + DataLayer 狀態與價格解析 |
 | `bahamut` | 巴哈姆特電玩商城 | 輕量級 HTTP + Schema.org JSON-LD |
 | `yahoo` | Yahoo 奇摩購物中心 | 輕量級 HTTP + Schema.org JSON-LD |
+| `myfone` | myfone 網路門市 | 輕量級 HTTP + Schema.org JSON-LD |
 
 ## 快速開始
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 from checkers.acergaming import AcerGamingChecker
 from checkers.bahamut import BahamutChecker
 from checkers.base import BaseChecker, StockCheckResult
+from checkers.myfone import MyfoneChecker
 from checkers.pchome import PChomeChecker
 from checkers.sony import SonyStoreChecker
 from checkers.yahoo import YahooBuyChecker
@@ -18,6 +19,7 @@ CHECKER_REGISTRY: dict[str, type[BaseChecker]] = {
     "gamer": BahamutChecker,
     "yahoo": YahooBuyChecker,
     "yahoobuy": YahooBuyChecker,
+    "myfone": MyfoneChecker,
 }
 
 
@@ -35,6 +37,7 @@ __all__ = [
     "AcerGamingChecker",
     "BahamutChecker",
     "BaseChecker",
+    "MyfoneChecker",
     "PChomeChecker",
     "SonyStoreChecker",
     "StockCheckResult",
